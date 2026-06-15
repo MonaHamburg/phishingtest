@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByteFox – Phishing-Detektive</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f5f7fa;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+button {
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+#result {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>🦊 ByteFox sucht Cyberdetektive!</h1>
+
+<p>
+Peter hat viele Nachrichten erhalten. Einige sind echt, andere könnten Phishing sein.
+Entscheide bei jeder Nachricht:
+</p>
+
+<ul>
+<li>😀 Echte Nachricht</li>
+<li>🤔 Unsicher</li>
+<li>🚨 Phishing</li>
+</ul>
+
+<form id="quiz">
+
+<div class="card">
+<h2>Nachricht 1</h2>
+<p>Hallo Max,<br>dein Paket kommt morgen zwischen 10 und 12 Uhr.<br>Viele Grüße<br>DHL</p>
+<label><input type="radio" name="q1" value="0"> 😀 Echte Nachricht</label><br>
+<label><input type="radio" name="q1" value="1"> 🤔 Unsicher</label><br>
+<label><input type="radio" name="q1" value="0"> 🚨 Phishing</label>
+</div>
+
+<div class="card">
+<h2>Nachricht 2</h2>
+<p>ACHTUNG!!! KLICKE SOFORT HIER ODER DEIN KONTO WIRD GELÖSCHT!!!!<br>www.sicher-konto-123.net</p>
+<label><input type="radio" name="q2" value="0"> 😀 Echte Nachricht</label><br>
+<label><input type="radio" name="q2" value="0"> 🤔 Unsicher</label><br>
+<label><input type="radio" name="q2" value="1"> 🚨 Phishing</label>
+</div>
+
+<div class="card">
+<h2>Nachricht 3</h2>
+<p>Hallo Lisa,<br>Oma hat dir Urlaubsfotos geschickt.</p>
+<label><input type="radio" name="q3" value="1"> 😀 Echte Nachricht</label><br>
+<label><input type="radio" name="q3" value="0"> 🤔 Unsicher</label><br>
+<label><input type="radio" name="q3" value="0"> 🚨 Phishing</label>
+</div>
+
+<div class="card">
+<h2>Nachricht 4</h2>
+<p>Herzlichen Glückwunsch!!! Du hast ein neues iPhone gewonnen!!! Klicke sofort hier!</p>
+<label><input type="radio" name="q4" value="0"> 😀 Echte Nachricht</label><br>
+<label><input type="radio" name="q4" value="0"> 🤔 Unsicher</label><br>
+<label><input type="radio" name="q4" value="1"> 🚨 Phishing</label>
+</div>
+
+<div class="card">
+<h2>Nachricht 5</h2>
+<p>Liebe Klasse 5a,<br>am Freitag findet unser Wandertag statt.<br>Eure Klassenleitung</p>
+<label><input type="radio" name="q5" value="1"> 😀 Echte Nachricht</label><br>
+<label><input type="radio" name="q5" value="0"> 🤔 Unsicher</label><br>
+<label><input type="radio" name="q5" value="0"> 🚨 Phishing</label>
+</div>
+
+<button type="button" onclick="auswerten()">Auswerten</button>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+function auswerten(){
+    let score = 0;
+
+    for(let i=1;i<=5;i++){
+        let answer = document.querySelector('input[name="q'+i+'"]:checked');
+        if(answer){
+            score += parseInt(answer.value);
+        }
+    }
+
+    let text = "Du hast " + score + " von 5 Punkten erreicht. ";
+
+    if(score === 5){
+        text += "🏆 Herzlichen Glückwunsch! ByteFox ernennt dich zum Cyberdetektiv!";
+    } else if(score >= 3){
+        text += "👍 Gute Arbeit! Du erkennst schon viele Phishing-Tricks.";
+    } else {
+        text += "🔍 Übe weiter! Cyberdetektive schauen ganz genau hin.";
+    }
+
+    document.getElementById("result").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
